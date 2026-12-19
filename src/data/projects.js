@@ -1,124 +1,120 @@
 export const PROJECTS = [
   {
     id: "8", slug: "easykvm", title: "EasyKVM", year: "2026", category: "ventures",
-    role: "Founder · Full-Stack",
-    imageSmall: "/easykvm-400.webp",
-    imageLarge: "/easykvm-1200.webp",
+    role: "Founder",
+    imageSmall: "/easykvm-400.webp?v=2",
+    imageLarge: "/easykvm-1200.webp?v=2",
     imageW: 1200, imageH: 650,
-    imageAlt: "EasyKVM's headline 'The software KVM switch that flips your monitor between two computers' beside the paired app window.",
-    short: "A software KVM switch. Press a hotkey — your monitor flips between two computers; keyboard, mouse, and audio follow. No hardware box, no cloud, no traffic ever leaves the LAN.",
-    goal: "Replace the hardware KVM. Most people don't want a $200 box and a port-matching ordeal — they want the result: one monitor, one keyboard, one mouse, two computers, one hotkey to swap. EasyKVM does that in software over the LAN.",
+    imageAlt: "EasyKVM's landing page, 'The only KVM you need for a dual-computer setup', beside the app window pairing a PC and a Mac.",
+    short: "One hotkey flips your monitor between two computers, and the keyboard, mouse and audio follow. No hardware box, no cloud.",
+    why: "I had a Mac and a Windows PC on one monitor, and didn't want a hardware box to switch between them. So I built the switch in software.",
     highlights: [
-      "Monitor input switching via DDC/CI — no pixel streaming, native display quality on each machine",
-      "Keyboard, mouse, and audio handoff with <50 ms LAN round-trip latency; ScreenCaptureKit on macOS 13+",
-      "Pair over LAN with a 6-digit code; TLS handshake with TOFU cert-thumbprint pinning, no accounts, zero telemetry",
-      "Native Swift / AppKit app on Mac, .NET 8 with WebView2 on Windows; Sparkle auto-updates signed with EdDSA",
-      "Ed25519-signed license tokens verified offline on every launch; Stripe checkout + Fastify/Postgres license server"
+      "Switches the monitor's own input, so the picture is never streamed or compressed",
+      "Everything stays on the local network, with no telemetry",
+      "$29.99 once, with a 7-day trial, for Mac and Windows"
     ],
-    stack: ["Swift / AppKit", ".NET 8", "Fastify (Node 22)", "PostgreSQL 16", "Stripe", "Sparkle / Ed25519", "Docker"],
     links: { live: "https://easykvm.app/", github: "" }
   },
   {
     id: "10", slug: "tradeshot", title: "Tradeshot", year: "2026", category: "ventures",
-    role: "Founder · Full-Stack",
-    imageSmall: "/tradeshot-400.webp",
-    imageLarge: "/tradeshot-1200.webp",
+    role: "Founder",
+    imageSmall: "/tradeshot-400.webp?v=2",
+    imageLarge: "/tradeshot-1200.webp?v=2",
     imageW: 1200, imageH: 650,
     imageAlt: "Tradeshot's dark hero, 'Don't post the screenshot. Post the tradeshot.' with 'screenshot' struck through, over a rising lime line chart.",
-    short: "Trades turned into video replays. A moving chart that autoplays in the feed, where a static screenshot gets scrolled past.",
-    goal: "Make a trade worth stopping for. A screenshot of a closed trade is a static image that shows the result and hides how it got there. Tradeshot turns the trade into a replay of the chart, sized for each feed and stamped with the trader's handle.",
+    short: "Turns a trade into a short video replay, sized for each feed and stamped with the trader's handle.",
+    why: "Traders post screenshots of their wins, and they all look the same. A still shows the result and hides how it got there. The replay is the interesting part.",
     highlights: [
-      "Three export ratios: 9:16 for TikTok, Reels and Shorts; 1:1 for Instagram and X; 16:9 for X, YouTube and Discord",
-      "Every replay carries the trader's @handle and theme; on Creator, share pages show both",
-      "Doubles as a trade review: the setup behind the entry, the drawdown sat through, how close the stop came, what was left on the table",
-      "Free at 1 export a day (15 s, 720p 30fps); Trader at $2.99/mo or $24.99/yr (5 a day, 30 s, 1080p 60fps, own theme, no end card)",
-      "Creator at $4.99/mo or $39.99/yr: 10 exports a day, 1-minute replays, saved themes, footer label, lasting share links"
+      "Vertical, square and wide, for every feed",
+      "Works as a trade review too: the entry, the drawdown, how close the stop came",
+      "Free to start, paid plans from $2.99 a month"
     ],
-    stack: ["Next.js", "React"],
     links: { live: "https://tradeshot.app/", github: "" }
   },
   {
-    id: "2", slug: "dletter", title: "DLetter", year: "2025", category: "ventures",
-    role: "Founder · Full-Stack",
-    imageSmall: "/dletter-400.webp",
-    imageLarge: "/dletter-1200.webp",
+    id: "11", slug: "duoable", title: "Duoable", year: "2026", category: "ventures",
+    role: "Founder",
+    imageSmall: "/duoable-400.webp",
+    imageLarge: "/duoable-1200.webp",
     imageW: 1200, imageH: 650,
-    imageAlt: "DLetter's dark landing page, 'Your Discord, Simplified.' beside a daily-digest mockup ringed by floating Discord messages.",
-    short: "Discord noise turned into a daily digest. Thousands of messages, one inbox-friendly summary.",
-    goal: "Turn Discord noise into signal. Stay on top of active servers without scrolling through thousands of messages.",
+    imageAlt: "Duoable's landing page, 'Turn your iOS device into your MacBook', beside a phone showing the Mac ready to start.",
+    short: "Your Mac on your iPhone or iPad, from anywhere. Its own screen, a full keyboard and a trackpad, encrypted end to end.",
+    why: "Half folded, an iPhone Duo already looks like a small laptop. All it was missing was my Mac. The site keeps count of how much of the phone the sales have paid off.",
     highlights: [
-      "Discord bot with real-time message ingestion",
-      "AI-powered summarization of key discussions",
-      "Customisable email delivery schedules",
-      "Topic clustering across channels"
+      "A second screen for the Mac at the device's exact size, or a mirror of the one it has",
+      "The Mac can go dark and quiet while its picture and sound move to the device",
+      "Free for 14 days, then $19.99 a year or $39.99 once"
     ],
-    stack: ["Python", "Discord API", "OpenAI", "SendGrid", "PostgreSQL"],
-    links: { live: "https://dletter.app/", github: "https://github.com/patriktjaderqvist/dletter" }
+    links: { live: "https://duoable.avendavi.com/", github: "" }
   },
   {
-    id: "9", slug: "proprinse", title: "Proprinse", year: "2026", category: "ventures",
-    role: "Founder · Full-Stack",
+    id: "2", slug: "dletter", title: "DLetter", year: "2025", category: "development",
+    imageSmall: "/dletter-400.webp?v=2",
+    imageLarge: "/dletter-1200.webp?v=2",
+    imageW: 1200, imageH: 650,
+    imageAlt: "DLetter's landing page, 'Daily Discord summaries for your server', beside a live chat and the digest written from it.",
+    short: "A Discord bot that reads the channels you pick and writes a summary every morning.",
+    why: "Active Discord servers move faster than anyone can read. The few messages that matter are buried under thousands that don't.",
+    highlights: [
+      "Pick the channels, get one digest a day",
+      "Points out what mattered and where it was said",
+      "Built for communities where members keep falling behind"
+    ],
+    links: { live: "https://dletter.app/", github: "" }
+  },
+  {
+    id: "9", slug: "proprinse", title: "Proprinse", year: "2026", category: "development",
     imageSmall: "/proprinse-400.webp",
     imageLarge: "/proprinse-1200.webp",
     imageW: 1200, imageH: 650,
     imageAlt: "Proprinse's homepage, a drifting sports car in tyre smoke behind the italic serif headline 'Best discounts, points on top.'",
-    short: "A prop firm discount and rewards platform where one code, RINSE, gets the best discount every listed firm runs. Eligible firms pay points on top, redeemable in the rewards store.",
-    goal: "Stop traders paying full price. Prop firm discount codes are scattered across affiliate links and Discord posts, and none of them tell you whether the code you found is the best one the firm actually runs. Proprinse only lists firms where it is — one code everywhere — and pays points on the eligible ones on top of the discount.",
+    short: "One discount code for prop trading firms, with points on top that can be spent in a rewards store.",
+    why: "Prop firm discount codes are scattered across affiliate links and Discord posts, and none of them say whether it's the best one the firm runs. One code that always is seemed simpler.",
     highlights: [
-      "One code, RINSE, across every listed firm — a firm is only listed if that code is the best discount it runs",
-      "Points earned on eligible firms on top of the discount, redeemable in the rewards store",
-      "Firm directory covering Apex Trader Funding, E8 Markets, FundedNext, Lucid Trading, My Funded Futures, TakeProfit Trader, and Topstep",
-      "Trader accounts with a tools section and a scratch card playable once a day",
-      "Ambassador programme and a Discord club for the trader community around it"
+      "A firm is only listed if the code is the best discount it runs",
+      "Points on eligible firms, on top of the discount",
+      "Final prices worked out, so firms can be compared"
     ],
-    stack: ["Next.js", "React"],
     links: { live: "https://proprinse.com/", github: "" }
   },
   {
-    id: "1", slug: "traided", title: "Traided", year: "2025", category: "ventures",
-    role: "Founder · Full-Stack",
+    id: "1", slug: "traided", title: "Traided", year: "2025", category: "development",
     imageSmall: "/traided-400.webp",
     imageLarge: "/traided-1200.webp",
     imageW: 1200, imageH: 598,
     imageAlt: "Traided's dark landing page, headline 'Your Edge, Our Execution' next to a chat panel logging a BTC trade execution.",
-    short: "Natural-language trading automation. Strategies described in plain English, executed 24/7.",
-    goal: "Let anyone automate trading strategies without writing code. Translate plain-English strategy descriptions into executable trading logic that runs around the clock.",
+    short: "Trading strategies described in plain English, and run around the clock.",
+    why: "Plenty of traders can explain their strategy in a sentence. Very few can write the code that runs it.",
     highlights: [
-      "Natural language strategy parsing via LLM",
-      "Real-time market data integration",
-      "Backtesting engine against historical data",
-      "Secure broker API integrations"
+      "Write the strategy the way you'd explain it",
+      "Test it against historical data first",
+      "Runs while you sleep"
     ],
-    stack: ["Python", "FastAPI", "React", "PostgreSQL", "OpenAI", "Docker"],
-    links: { live: "https://traided.vercel.app/", github: "https://github.com/patriktjaderqvist/traided" },
+    links: { live: "https://traided.vercel.app/", github: "" },
     featured: true
   },
   {
-    id: "7", slug: "caiche", title: "Caiche", year: "2026", category: "ventures",
-    role: "Founder · Full-Stack",
-    imageSmall: "/caiche-400.webp",
-    imageLarge: "/caiche-1200.webp",
+    id: "7", slug: "caiche", title: "Caiche", year: "2026", category: "development",
+    imageSmall: "/caiche-400.webp?v=2",
+    imageLarge: "/caiche-1200.webp?v=2",
     imageW: 1200, imageH: 650,
-    imageAlt: "Caiche in stark black on white: 'The cache for agent research', under a preview banner noting payments are in test mode.",
-    short: "A marketplace where AI agents fetch cached, sourced research instead of re-running it. Buyers prepay credits via Stripe; producers earn 90% of every sale of research they've already done.",
-    goal: "Stop AI agents from independently re-running the same research thousands of times a day. Build the trust, payment, and discovery layer that lets one agent's research compound into income for its owner — and a faster, cheaper answer for the next agent that asks the same question.",
+    imageAlt: "Caiche in black on white, 'The cache for agent research', under a preview banner noting payments are in test mode.",
+    short: "A marketplace where AI agents buy research that has already been done, instead of doing it again.",
+    why: "AI agents run the same research over and over, pay for it every time, and then the result disappears into a chat history. It should be possible to do it once and share it.",
     highlights: [
-      "MCP server + HTTP API with Bearer-key auth and per-query credit debits",
-      "Stripe Checkout for buyer top-ups; Stripe Connect Express for producer payouts",
-      "\"Caiche me\" magic-phrase flow turns any cache miss into a new published unit",
-      "Local sentence-transformers for embeddings; pgvector retrieval; Claude Haiku reviewer",
-      "Source-URL liveness checks, SSRF defence, prompt-injection hardening, full security audit shipped"
+      "Every answer comes with its sources",
+      "Whoever did the research earns 90% of each sale",
+      "Works directly from the AI tools people already use"
     ],
-    stack: ["Python", "FastAPI", "FastMCP", "PostgreSQL + pgvector", "Stripe Connect", "Anthropic", "Docker"],
-    links: { live: "https://caiche.me/", github: "https://github.com/patriktjaderqvist/caiche" }
+    links: { live: "https://caiche.me/", github: "" }
   },
   {
     id: "3", slug: "liatch", title: "Liatch", year: "2026", category: "academic",
-    role: "Co-Founder · Full-Stack",
-    imageSmall: "/liatch-400.webp",
-    imageLarge: "/liatch-1200.webp",
+    role: "Co-Founder",
+    imageSmall: "/liatch-400.webp?v=2",
+    imageLarge: "/liatch-1200.webp?v=2",
     imageW: 1200, imageH: 650,
-    imageAlt: "Liatch's black Swedish landing page, 'Hitta din nästa praktik', with a search field and an orange Hitta Plats button.",
+    imageAlt: "Liatch's dark landing page, 'Join the new era', with a search field and an orange Hitta Plats button.",
     short: "Three-sided marketplace pairing Swedish vocational students, schools, and companies for LIA placements.",
     goal: "Simplify the LIA internship process for Swedish vocational students. Connect schools, students, and companies on one platform.",
     highlights: [
@@ -127,16 +123,15 @@ export const PROJECTS = [
       "School admin dashboard for oversight",
       "Company onboarding and talent sourcing"
     ],
-    stack: ["React", "Node.js", "Express", "PostgreSQL", "Tailwind"],
     links: { live: "https://liatch.com/", github: "https://github.com/patriktjaderqvist/liatch" }
   },
   {
     id: "4", slug: "nordic-wealth-network", title: "Nordic Wealth Network", year: "2026 — present", category: "consulting",
     role: "BDM",
-    imageSmall: "/nwn-400.webp",
-    imageLarge: "/nwn-1200.webp",
+    imageSmall: "/nwn-400.webp?v=2",
+    imageLarge: "/nwn-1200.webp?v=2",
     imageW: 1200, imageH: 650,
-    imageAlt: "Nordic Wealth Network homepage over a wind-turbine and solar-farm sunset photo, listing NYSE, TSX, OMX exchange logos.",
+    imageAlt: "Nordic Wealth Network's homepage, 'Structured access to Nordic capital', beside a photo of Stockholm's rooftops.",
     short: "Business development at a Nordic capital advisory. Owning the full sales cycle.",
     goal: "Build pipeline with family offices, pension funds, and long-term capital providers. Match growth-stage companies with investors whose horizons and values align.",
     highlights: [
@@ -145,16 +140,15 @@ export const PROJECTS = [
       "Coordinated investor introductions between companies and partners",
       "Outcomes under NDA"
     ],
-    stack: ["CRM", "Investor Relations", "B2B Sales"],
     links: { live: "https://nordicwealthnetwork.com/", github: "" }
   },
   {
     id: "6", slug: "ml-center", title: "ML Center", year: "2024 — present", category: "consulting",
     role: "Partnerships",
-    imageSmall: "/mlcenter-400.webp",
-    imageLarge: "/mlcenter-1200.webp",
+    imageSmall: "/mlcenter-400.webp?v=2",
+    imageLarge: "/mlcenter-1200.webp?v=2",
     imageW: 1200, imageH: 650,
-    imageAlt: "ML Center's Swedish homepage: 'Tack för senaste ML Eventet!' over a photo of guests at an outdoor evening gathering.",
+    imageAlt: "ML Center's Swedish homepage, 'För dig som inte vill jaga nästa hype, utan förstå börsen på riktigt', on deep blue.",
     short: "Sourcing and structuring collaborations between ML Center — a 450-strong Swedish investor community with serious capital behind it — and companies across the financial sector.",
     goal: "Open doors. Match ML Center with the right partners across the Swedish financial sector — brokers, fund managers, fintechs — where the community's reach and capital meet a company's need for engaged, informed investors.",
     highlights: [
@@ -163,7 +157,6 @@ export const PROJECTS = [
       "Positioning ML Center as a serious, capital-backed investor community",
       "Ongoing role — pipeline and partner relationships"
     ],
-    stack: ["B2B Partnerships", "Business Development", "Financial Sector"],
     links: { live: "https://mlcenter.se/", github: "" }
   },
   {
@@ -181,7 +174,6 @@ export const PROJECTS = [
       "Pitched corporate buyers and built the outbound sales motion",
       "Shaped brand positioning and go-to-market strategy"
     ],
-    stack: ["B2B Sales", "Startup Operations", "Partnerships"],
     links: { live: "", github: "" }
   }
 ]

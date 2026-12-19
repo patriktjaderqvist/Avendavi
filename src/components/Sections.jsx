@@ -203,7 +203,8 @@ export function WorkTab({ category }) {
   const { pathname } = useLocation()
   const list = PROJECTS.filter(p => p.category === category)
   const intros = {
-    ventures: { sec: '§ Portfolio', eyebrow: 'Built from zero', heading: 'Our ventures.', body: 'Products built from the ground up. Each with its own brand, its own audience, all under the Avendavi umbrella.', cta: 'Ask about a venture' },
+    ventures: { sec: '§ Products', eyebrow: 'On sale today', heading: 'Live products.', body: 'Built from the ground up, live, and paid for by the people who use them.', cta: 'Ask about a product' },
+    development: { sec: '§ Workshop', eyebrow: 'Not yet on sale', heading: 'In development.', body: 'Products still being built, tested, or waiting for their turn. Some can already be visited, none are on sale yet.', cta: 'Ask about a project' },
     consulting: { sec: '§ Engagements', eyebrow: 'Selected work', heading: 'Experience.', body: 'Work done for clients who needed a sharper eye on their product, process, or strategy. Some outcomes are public, most are not.', cta: 'Discuss an engagement' },
     academic: { sec: '§ Foundations', eyebrow: 'Earlier work', heading: 'Academic.', body: 'Early work from the Nackademin years. The foundations.', cta: 'Ask about the foundations' }
   }
@@ -238,7 +239,7 @@ export function WorkTab({ category }) {
                 <div className="idx-head">
                   <span className="idx-num">{String(i + 1).padStart(2, '0')}</span>
                   <span className="idx-title">{p.title}</span>
-                  <span className="idx-role">{p.role}</span>
+                  {p.role && <span className="idx-role">{p.role}</span>}
                   <span className="idx-year">{p.year}</span>
                   <span className="idx-arrow" aria-hidden>→</span>
                 </div>
@@ -253,30 +254,16 @@ export function WorkTab({ category }) {
                       decoding="async"
                     />
                   </span>
-                  <p className="idx-desc">{p.short}</p>
-                  <div className="idx-meta">
-                    {p.stack && p.stack.length > 0 && (
-                      <div className="idx-stack">
-                        <span className="idx-meta-label">Tools</span>
-                        <span className="idx-stack-list">
-                          {p.stack.slice(0, 6).map((s, k) => (
-                            <span key={k} className="idx-chip">{s}</span>
-                          ))}
-                        </span>
-                      </div>
+                  <div className="idx-text">
+                    <p className="idx-desc">{p.short}</p>
+                    {p.why && (
+                      <>
+                        <span className="idx-label">Why I built it</span>
+                        <p className="idx-desc">{p.why}</p>
+                      </>
                     )}
-                    {p.highlights && p.highlights.length > 0 && (
-                      <div className="idx-highlights">
-                        <span className="idx-meta-label">Highlights</span>
-                        <ul>
-                          {p.highlights.slice(0, 3).map((h, k) => (
-                            <li key={k}>{h}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                    <span className="idx-readmore">Read more &nbsp;→</span>
                   </div>
-                  <span className="idx-readmore">Read the full case &nbsp;→</span>
                 </div>
               </Link>
             ))}
@@ -420,7 +407,7 @@ export function ConnectTab() {
           )}
         </div>
 
-        <div style={{ marginTop: 'clamp(60px, 8vw, 100px)', display: 'flex', justifyContent: 'center', gap: 24, flexWrap: 'wrap' }}>
+        <div className="connect-links" style={{ marginTop: 'clamp(60px, 8vw, 100px)', display: 'flex', justifyContent: 'center', gap: 24, flexWrap: 'wrap' }}>
           {[
             { href: 'https://www.linkedin.com/in/patriktjaderqvist/', label: 'LinkedIn' },
             { href: 'https://github.com/patriktjaderqvist', label: 'GitHub' },
@@ -497,7 +484,8 @@ export function ProjectDetail({ project, onClose }) {
     return () => {
       document.removeEventListener('keydown', onKey)
       const visible = trigger && trigger.isConnected && trigger.offsetParent !== null
-      const fallback = document.querySelector('[role="tab"][aria-selected="true"]')
+      const tab = document.querySelector('[role="tab"][aria-selected="true"]')
+      const fallback = tab?.offsetParent ? tab : document.querySelector('.menu-toggle')
       ;(visible ? trigger : fallback)?.focus?.()
     }
   }, [project, onClose])
@@ -516,9 +504,9 @@ export function ProjectDetail({ project, onClose }) {
       >
         <button type="button" className="close" onClick={onClose}>Close ×</button>
         <div className="detail-content">
-          <div className="eyebrow" style={{marginBottom: 16}}>{project.category} · {project.year}</div>
+          <div className="eyebrow" style={{marginBottom: 16}}>{project.category === 'ventures' ? 'live' : project.category} · {project.year}</div>
           <h2 id="detail-title">{project.title}</h2>
-          <div className="role">{project.role}</div>
+          {project.role && <div className="role">{project.role}</div>}
 
           {project.imageLarge && (
             <div className="detail-thumb">
@@ -532,18 +520,15 @@ export function ProjectDetail({ project, onClose }) {
             </div>
           )}
 
-          <h3>The Goal</h3>
-          <p>{project.goal}</p>
+          <p>{project.short}</p>
 
-          <h3>Highlights</h3>
+          <h3>{project.why ? 'Why I built it' : 'The Goal'}</h3>
+          <p>{project.why || project.goal}</p>
+
+          <h3>{project.why ? 'What it does' : 'Highlights'}</h3>
           <ul>
             {project.highlights.map((h, i) => <li key={i}>{h}</li>)}
           </ul>
-
-          <h3>Stack</h3>
-          <div className="detail-stack">
-            {project.stack.map(s => <span key={s}>{s}</span>)}
-          </div>
 
           {(project.links.live || project.links.github) && (
             <div className="detail-links">
@@ -551,6 +536,8 @@ export function ProjectDetail({ project, onClose }) {
               {project.links.github && <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="cta ghost">GitHub →</a>}
             </div>
           )}
+
+          <Link to="/connect" className="detail-talk">Want to talk about this one? Get in touch.</Link>
         </div>
       </div>
     </Fragment>
