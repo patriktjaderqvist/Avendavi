@@ -28,168 +28,54 @@ export function StoryTab() {
         <article className="story-essay">
           <div className="chapter-mark">
             <span className="chapter-num">I</span>
-            <span className="chapter-name">The Name</span>
+            <h2 className="chapter-name">The Name</h2>
           </div>
           <p className="story-dropcap">
-            <em>Vendere</em> — to sell. <em>Avis</em> — bird. Run together, the two roots become Avendavi —
-            a name that lands in two places at once. A career built in sales, and a surname,
-            <em> Tjäderqvist</em>, that already carries a bird inside it: <em>tjäder</em>, the capercaillie,
-            a forest grouse native to the Nordics. The bird was there before the brand was.
+            <em>Vendere</em> — to sell. <em>Avis</em> — bird. Together they become Avendavi: a career
+            built in sales, and a surname, <em>Tjäderqvist</em>, that already carries a bird inside
+            it. <em>Tjäder</em> is the capercaillie, a forest grouse native to the Nordics.
           </p>
 
           <div className="chapter-mark">
             <span className="chapter-num">II</span>
-            <span className="chapter-name">The Person</span>
+            <h2 className="chapter-name">The Person</h2>
           </div>
           <p>
-            Avendavi is one person. Every venture, every engagement, every product carries the same mind
-            and the same standard. There is no team page because there is no distance between the brand
-            and the person behind it.
-          </p>
-          <p>
-            The foundation is sales — years of cold calls, objections, and closing taught what no
-            classroom can. How to <em>listen</em> past what people say to what they actually need.
-            That gap is where real value lives, and it is the lens through which every problem gets solved.
+            Avendavi is one person. The foundation is sales: years of cold calls and objections taught
+            how to <em>listen</em> past what people say to what they actually need. Today that goes
+            into two things, helping clients and building products of my own.
           </p>
 
           <div className="chapter-mark">
             <span className="chapter-num">III</span>
-            <span className="chapter-name">The Approach</span>
+            <h2 className="chapter-name">What I do</h2>
           </div>
-          <p>
-            Most problems hide in plain sight. A workflow everyone tolerates. A product that almost
-            works. A process that exists because nobody questioned it. Avendavi steps in where others
-            see normal, and finds what can be <em>better</em>.
-          </p>
-          <p>
-            Consulting and product development under one roof. Client work is informed by the discipline
-            of building real products. Ventures are shaped by the clarity that comes from solving other
-            people&rsquo;s problems first. The two sharpen each other.
-          </p>
-        </article>
-      </div>
-
-      <div className="story-toolbox-wrap">
-        <div className="chapter-mark chapter-mark-center">
-          <span className="chapter-num">IV</span>
-          <span className="chapter-name">Inventory</span>
-        </div>
-        <div className="toolbox-columns">
-          <div className="tool-col">
-            <div className="tool-col-head">Commerce</div>
-            <ul>
-              <li>Sales &amp; Account Management</li>
-              <li>Business Development</li>
-              <li>Consulting</li>
-              <li>Investor Relations</li>
-            </ul>
-          </div>
-          <div className="tool-col">
-            <div className="tool-col-head">Craft</div>
-            <ul>
-              <li>Python</li>
-              <li>Full-Stack Development</li>
-              <li>Agentic Coding</li>
-              <li>AI / ML</li>
-              <li>React &middot; Node.js</li>
-              <li>PostgreSQL &middot; REST APIs</li>
-            </ul>
-          </div>
-          <div className="tool-col">
-            <div className="tool-col-head">Capital</div>
-            <ul>
-              <li>Entrepreneurship</li>
-              <li>CRM Systems</li>
-              <li>Crypto &amp; Trading</li>
-              <li>Nordic Networks</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div style={{ marginTop: 'clamp(60px, 8vw, 100px)', display: 'flex', justifyContent: 'center' }}>
-        <Link to="/connect" className="cta">
-          Continue the conversation
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </Link>
-      </div>
-    </div>
-  )
-}
-
-/* ─────────────  SERVICES  ───────────── */
-export function ServicesTab({ onGoConnect }) {
-  return (
-    <div className="page-fade">
-      <div className="section section-narrow">
-        <div className="section-eyebrow-row">
-          <span className="num">§ Practice</span>
-          <span className="line" />
-          <span className="eyebrow">Seven engagements</span>
-        </div>
-        <h2 className="display" style={{ fontSize: 'clamp(2.4rem, 5.4vw, 4.4rem)', marginBottom: 'clamp(28px, 4vw, 56px)' }}>
-          What Avendavi <em className="display-italic">does</em>.
-        </h2>
-        <p className="body-text" style={{ fontSize: 'clamp(1rem, 1.4vw, 1.15rem)', maxWidth: 560, marginBottom: 'clamp(60px, 8vw, 100px)' }}>
-          Engagements range from a single call to a built-and-shipped product.
-          The right shape comes out of the first conversation.
-        </p>
-
-        <div className="services-list">
-          {SERVICES.map((s) => (
-            <div key={s.num} className="service-row">
-              <div className="num">{s.num}.</div>
-              <div>
-                <div className="title">{s.title}</div>
-                <div className="description">{s.desc}</div>
+          <div className="services-list">
+            {SERVICES.map((s) => (
+              <div key={s.title} className="service-row">
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
               </div>
-              <div className="marker">{s.marker}</div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        <div style={{ marginTop: 'clamp(60px, 8vw, 100px)', display: 'flex', justifyContent: 'center' }}>
-          <a href="#connect" className="cta" onClick={(e) => { e.preventDefault(); onGoConnect?.() }}>
-            Begin a conversation
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-/* ─────────────  PROCESS  ───────────── */
-export function ProcessTab() {
-  return (
-    <div className="page-fade">
-      <div className="section">
-        <div className="section-eyebrow-row">
-          <span className="num">§ Method</span>
-          <span className="line" />
-          <span className="eyebrow">Three movements</span>
-        </div>
-        <h2 className="display" style={{ fontSize: 'clamp(2.4rem, 5.4vw, 4.4rem)', marginBottom: 'clamp(28px, 4vw, 56px)', maxWidth: '14ch' }}>
-          A method, not a <em className="display-italic">methodology</em>.
-        </h2>
-        <p className="body-text" style={{ fontSize: 'clamp(1rem, 1.4vw, 1.15rem)', maxWidth: 560, marginBottom: 'clamp(60px, 8vw, 120px)' }}>
-          Decks and frameworks tend to flatter the consultant. Avendavi uses three movements,
-          repeated until the answer is obvious.
-        </p>
-
-        <div className="process">
-          {PROCESS.map(p => (
-            <div key={p.num} className="process-step">
-              <div className="num">{p.num}.</div>
-              <h3>{p.title}.</h3>
-              <p>{p.body}</p>
-            </div>
-          ))}
-        </div>
+          <div className="chapter-mark">
+            <span className="chapter-num">IV</span>
+            <h2 className="chapter-name">How it works</h2>
+          </div>
+          <div className="process">
+            {PROCESS.map(p => (
+              <div key={p.title} className="process-step">
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </article>
 
         <div style={{ marginTop: 'clamp(60px, 8vw, 100px)', display: 'flex', justifyContent: 'center' }}>
           <Link to="/connect" className="cta">
-            Talk through the method
+            Begin a conversation
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </Link>
         </div>

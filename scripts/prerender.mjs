@@ -34,12 +34,8 @@ const clip = (text) => {
 // template is the homepage head — so it only gets its body prerendered.
 const META = [
   { route: '/' },
-  { route: '/story', title: 'The Avendavi Story | A House of One',
-    description: 'A practice for finding what can be better, then building it. The name, the person, and the approach behind Avendavi — one mind, one standard.' },
-  { route: '/services', title: 'Services | What Avendavi Does',
-    description: 'Seven engagements, from sales and GTM consulting to custom builds and AI integration. The right shape comes out of the first conversation.' },
-  { route: '/process', title: 'The Avendavi Process | A Method, Not a Methodology',
-    description: 'Listen, diagnose, build — three movements, repeated until the answer is obvious. How Avendavi runs every engagement, without decks or frameworks.' },
+  { route: '/story', title: 'About Avendavi | A House of One',
+    description: 'One person, two things: helping clients and building products. Where the name comes from, what Avendavi does, and how the work runs.' },
   { route: '/work', title: 'Live Products | Avendavi',
     description: 'Products built from the ground up and on sale today: EasyKVM, Tradeshot and Duoable. All under the Avendavi umbrella.' },
   { route: '/in-development', title: 'In Development | Avendavi',

@@ -179,24 +179,17 @@ export const PROJECTS = [
 ]
 
 export const SERVICES = [
-  { num: "I", title: "Sales & GTM Consulting", marker: "Engagement",
-    desc: "A career built in sales, applied to your motion. Pipeline, positioning, the gap between what people say and what they actually need. Outbound systems that hold up under pressure." },
-  { num: "II", title: "Product Strategy & Roadmap Audit", marker: "Engagement",
-    desc: "An outside eye on the product. What is working, what is theatre, what should ship next. Honest feedback grounded in having built things end-to-end." },
-  { num: "III", title: "Workflow & Operations Optimisation", marker: "Engagement",
-    desc: "Most processes exist because nobody questioned them. Find the friction, redesign the workflow, automate what should be invisible." },
-  { num: "IV", title: "AI Integration & Agentic Systems", marker: "Build",
-    desc: "Practical AI inside your existing operation. LLM-powered tooling, agents that handle real work, integration into the systems your team already uses." },
-  { num: "V", title: "Custom Build — Prototype to Product", marker: "Build",
-    desc: "From sketch to production. Python, React, fullstack — built by the same person who scoped it. No handoff, no translation loss." },
-  { num: "VI", title: "Investor & Capital Introductions", marker: "Network",
-    desc: "Selective introductions across Nordic family offices, funds, and long-term capital. Through Nordic Wealth Network. For growth-stage companies whose values and horizons line up." },
-  { num: "VII", title: "Fractional Advisor", marker: "Retainer",
-    desc: "A part-time pair of hands and a sharper eye. Embedded as needed. Calls when you need them, work between." }
+  { title: "Sales & GTM Consulting", desc: "Pipeline, positioning, and outbound that holds up under pressure." },
+  { title: "Product Strategy", desc: "An outside eye on what's working, what isn't, and what should ship next." },
+  { title: "Workflow & Operations", desc: "Find the friction, redesign the process, automate what should be invisible." },
+  { title: "AI Integration", desc: "Practical AI and agents inside the systems your team already uses." },
+  { title: "Custom Builds", desc: "From sketch to production, by the same person who scoped it." },
+  { title: "Investor Introductions", desc: "Selective introductions across the Nordics, through Nordic Wealth Network." },
+  { title: "Fractional Advisor", desc: "A part-time pair of hands, there when you need them." }
 ]
 
 export const PROCESS = [
-  { num: "I", title: "Listen", body: "Sales taught it first. Past what people say, to what they actually need. The first call is for understanding — not pitching, not proposing, not selling." },
-  { num: "II", title: "Diagnose", body: "What is working, what is theatre, what is in the way. Honest reading of the situation, with the discipline of someone who has shipped real products." },
-  { num: "III", title: "Build", body: "Strategy, prototype, or product — whatever the diagnosis calls for. One person, one standard, end-to-end. No handoffs." }
+  { title: "Listen", body: "The first call is for understanding. Not pitching, not selling." },
+  { title: "Diagnose", body: "An honest read of what works, what doesn't, and what's in the way." },
+  { title: "Build", body: "Strategy, prototype or product, whatever the diagnosis calls for." }
 ]

@@ -3,8 +3,6 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import FolderLanding from './components/FolderLanding'
 import {
   StoryTab,
-  ServicesTab,
-  ProcessTab,
   WorkTab,
   ConnectTab,
   ProjectDetail,
@@ -13,9 +11,7 @@ import {
 import { PROJECTS } from './data/projects'
 
 const TABS = [
-  { id: 'story', label: 'Story', path: '/story' },
-  { id: 'services', label: 'Services', path: '/services' },
-  { id: 'process', label: 'Process', path: '/process' },
+  { id: 'story', label: 'About', path: '/story' },
   { id: 'ventures', label: 'Live Products', path: '/work' },
   { id: 'development', label: 'In Development', path: '/in-development' },
   { id: 'consulting', label: 'Experience', path: '/experience' },
@@ -38,7 +34,6 @@ export default function App() {
 
   const handleOpen = useCallback(() => navigate('/story'), [navigate])
   const handleClose = useCallback(() => { setMenuOpen(false); navigate('/') }, [navigate])
-  const goConnect = useCallback(() => navigate('/connect'), [navigate])
 
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
   const slug = path.startsWith('/work/') ? path.slice(6) : ''
@@ -111,6 +106,7 @@ export default function App() {
     tabRefs.current[next]?.focus()
   }, [tab, menuOpen, goTab])
 
+  if (path === '/services' || path === '/process') return <Navigate to="/story" replace />
   if (slug && !openProject) return <Navigate to="/work" replace />
 
   const focusable = tab || TABS[0].id
@@ -181,12 +177,6 @@ export default function App() {
                 {SHOW_WATERMARK
                   ? <StoryTab />
                   : <div className="no-mark"><StoryTab /></div>}
-              </section>
-              <section {...panel('services')}>
-                <ServicesTab onGoConnect={goConnect} />
-              </section>
-              <section {...panel('process')}>
-                <ProcessTab />
               </section>
               <section {...panel('ventures')}>
                 <WorkTab category="ventures" />

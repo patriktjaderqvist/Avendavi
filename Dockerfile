@@ -26,6 +26,8 @@ FROM nginxinc/nginx-unprivileged:1.27-alpine AS runner
 
 # Drop the default site config and replace with the SPA-aware one.
 COPY --chown=nginx:nginx nginx.conf /etc/nginx/conf.d/default.conf
+# Fail the build, not the live container, on a broken config.
+RUN nginx -t
 
 # Static build output owned by the unprivileged user.
 COPY --from=builder --chown=nginx:nginx /app/dist /usr/share/nginx/html
